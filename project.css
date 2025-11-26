@@ -1,0 +1,45 @@
+/* Container establishes stacking context */
+.hero {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* Responsive image fills container */
+.hero__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Overlay sits above the image using absolute positioning + z-index */
+.hero__overlay {
+  position: absolute;
+  inset: 0;                /* top:0; right:0; bottom:0; left:0; */
+  background: rgba(0, 0, 0, 0.45); /* semi-transparent cover */
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 2rem;
+  text-align: center;
+  pointer-events: none; /* let clicks pass to image if needed; remove if overlay should intercept clicks */
+}
+
+/* Content inside overlay can have its own stacking if needed */
+.hero__content {
+  z-index: 3;
+  pointer-events: auto; /* enable interaction for content (if needed) */
+}
+
+/* Example responsive typography */
+.hero__content h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.25rem, 3vw, 2.5rem);
+}
+.hero__content p {
+  margin: 0;
+  font-size: clamp(0.9rem, 2vw, 1.125rem);
+}
